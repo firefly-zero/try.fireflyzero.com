@@ -1,11 +1,8 @@
-use embedded_graphics::draw_target::DrawTarget;
-use embedded_graphics::geometry::{OriginDimensions, Point, Size};
 use embedded_graphics::pixelcolor::{Rgb888, RgbColor};
+use embedded_graphics::prelude::*;
 use embedded_graphics::primitives::Rectangle;
-use embedded_graphics::Pixel;
 use wasm_bindgen::prelude::*;
-use wasm_bindgen::Clamped;
-use web_sys::{CanvasRenderingContext2d, Document, ImageData};
+use web_sys::ImageData;
 
 const WIDTH: usize = 320;
 const HEIGHT: usize = 240;
@@ -14,7 +11,7 @@ const PIXEL_SPACING: usize = 1;
 const CANVAS_WIDTH: usize = WIDTH * SCALE + (WIDTH - 1) * PIXEL_SPACING;
 const CANVAS_HEIGHT: usize = HEIGHT * SCALE + (HEIGHT - 1) * PIXEL_SPACING;
 
-pub(crate) fn make_canvas(document: Document) -> CanvasRenderingContext2d {
+pub(crate) fn make_canvas(document: &web_sys::Document) -> web_sys::CanvasRenderingContext2d {
     let canvas = document.get_element_by_id("canvas").unwrap();
     let canvas: web_sys::HtmlCanvasElement = canvas
         .dyn_into::<web_sys::HtmlCanvasElement>()
@@ -32,12 +29,12 @@ pub(crate) fn make_canvas(document: Document) -> CanvasRenderingContext2d {
 }
 
 pub(crate) struct Display {
-    context: CanvasRenderingContext2d,
+    context: web_sys::CanvasRenderingContext2d,
     backing: [u8; CANVAS_WIDTH * CANVAS_HEIGHT],
 }
 
 impl Display {
-    pub(crate) fn new(context: CanvasRenderingContext2d) -> Self {
+    pub(crate) fn new(context: web_sys::CanvasRenderingContext2d) -> Self {
         Self {
             context,
             backing: [0; CANVAS_WIDTH * CANVAS_HEIGHT],
@@ -46,7 +43,7 @@ impl Display {
 
     fn flush(&self) -> Result<(), ()> {
         let image_data = ImageData::new_with_u8_clamped_array(
-            Clamped(&self.backing), //
+            wasm_bindgen::Clamped(&self.backing), //
             CANVAS_WIDTH as u32,
         )
         .unwrap();
