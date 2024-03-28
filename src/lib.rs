@@ -2,6 +2,7 @@
 
 mod display;
 mod input;
+mod storage;
 mod timer;
 
 use display::*;
