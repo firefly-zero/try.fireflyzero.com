@@ -1,9 +1,11 @@
 #![cfg_attr(not(test), no_std)]
 
 mod display;
+mod input;
 mod timer;
 
 use display::*;
+use input::Input;
 use timer::Timer;
 use wasm_bindgen::prelude::*;
 
@@ -14,6 +16,8 @@ fn start() {
     let context = make_canvas(&document);
     let display = Display::new(context);
     let timer = Timer::new(&window);
+    let input = Input::new();
     _ = display;
     _ = timer;
+    _ = input;
 }
