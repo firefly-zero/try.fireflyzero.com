@@ -1,14 +1,21 @@
-use web_sys::{Request, RequestInit, RequestMode};
+use web_sys::XmlHttpRequest;
 
 pub(crate) struct Storage {}
 
 impl firefly_runtime::Storage<File> for Storage {
     fn open_file(&self, path: &[&str]) -> Option<File> {
-        let mut opts = RequestInit::new();
-        opts.method("GET");
-        opts.mode(RequestMode::SameOrigin);
+        let req = XmlHttpRequest::new().unwrap();
         let url = path.join("/");
-        let request = Request::new_with_str_and_init(&url, &opts).unwrap();
+        // req.responseType = "blob";
+        req.open_with_async("GET", &url, false).unwrap();
+        req.send().unwrap();
+        // let mut opts = RequestInit::new();
+        // opts.method("GET");
+        // opts.mode(RequestMode::SameOrigin);
+        // let request = Request::new_with_str_and_init(&url, &opts).unwrap();
+        // let window = web_sys::window().unwrap();
+        // let promise = window.fetch_with_request(&request);
+        // promise.then(cb)
         todo!()
     }
 }
