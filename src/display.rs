@@ -4,8 +4,8 @@ use embedded_graphics::primitives::Rectangle;
 use wasm_bindgen::prelude::*;
 use web_sys::ImageData;
 
-const WIDTH: usize = 320;
-const HEIGHT: usize = 240;
+const WIDTH: usize = firefly_runtime::WIDTH;
+const HEIGHT: usize = firefly_runtime::HEIGHT;
 const SCALE: usize = 2;
 const PIXEL_SPACING: usize = 1;
 const CANVAS_WIDTH: usize = WIDTH * SCALE + (WIDTH - 1) * PIXEL_SPACING;
