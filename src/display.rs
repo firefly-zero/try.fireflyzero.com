@@ -30,14 +30,14 @@ pub(crate) fn make_canvas(document: &web_sys::Document) -> web_sys::CanvasRender
 
 pub(crate) struct Display {
     context: web_sys::CanvasRenderingContext2d,
-    backing: [u8; CANVAS_WIDTH * CANVAS_HEIGHT],
+    backing: [u8; CANVAS_WIDTH * CANVAS_HEIGHT * 4],
 }
 
 impl Display {
     pub(crate) fn new(context: web_sys::CanvasRenderingContext2d) -> Self {
         Self {
             context,
-            backing: [0; CANVAS_WIDTH * CANVAS_HEIGHT],
+            backing: [0; CANVAS_WIDTH * CANVAS_HEIGHT * 4],
         }
     }
 
