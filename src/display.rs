@@ -30,20 +30,20 @@ pub(crate) fn make_canvas(document: &web_sys::Document) -> web_sys::CanvasRender
 
 pub(crate) struct Display {
     context: web_sys::CanvasRenderingContext2d,
-    backing: [u8; CANVAS_WIDTH * CANVAS_HEIGHT * 4],
+    raw:     Vec<u8>,
 }
 
 impl Display {
     pub(crate) fn new(context: web_sys::CanvasRenderingContext2d) -> Self {
         Self {
             context,
-            backing: [0; CANVAS_WIDTH * CANVAS_HEIGHT * 4],
+            raw: vec![0; CANVAS_WIDTH * CANVAS_HEIGHT * 4],
         }
     }
 
     fn flush(&self) -> Result<(), ()> {
         let image_data = ImageData::new_with_u8_clamped_array(
-            wasm_bindgen::Clamped(&self.backing), //
+            wasm_bindgen::Clamped(&self.raw), //
             CANVAS_WIDTH as u32,
         )
         .unwrap();
@@ -83,7 +83,7 @@ impl DrawTarget for Display {
                     let y_offset = py * 4 * CANVAS_WIDTH * pitch + y * 4 * CANVAS_WIDTH;
                     for x in 0..SCALE {
                         let pixel_offset = y_offset + x_offset + x * 4;
-                        self.backing[pixel_offset..pixel_offset + 4].copy_from_slice(rgb_slice);
+                        self.raw[pixel_offset..pixel_offset + 4].copy_from_slice(rgb_slice);
                     }
                 }
             }
