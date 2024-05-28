@@ -7,6 +7,7 @@ edition = "2021"
 crate-type = ["cdylib"]
 
 [dependencies]
+heapless = "0.8.0"
 firefly-device = { path = "../firefly-device" }
 firefly-runtime = { path = "../firefly-runtime" }
 embedded-graphics = "*"
