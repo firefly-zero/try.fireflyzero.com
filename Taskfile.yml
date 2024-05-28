@@ -1,0 +1,10 @@
+# https://taskfile.dev
+version: "3"
+
+tasks:
+  build:
+    cmds:
+      - wasm-pack build --target web
+  run:
+    cmds:
+      - python3 -m http.server

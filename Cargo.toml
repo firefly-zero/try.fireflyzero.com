@@ -1,0 +1,29 @@
+[package]
+name = "firefly-web"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+firefly-device = { path = "../firefly-device" }
+firefly-runtime = { path = "../firefly-runtime" }
+embedded-graphics = "*"
+wasm-bindgen = "*"
+web-sys = { version = "*", features = [
+    "CanvasRenderingContext2d",
+    "Document",
+    "Element",
+    "Headers",
+    "HtmlCanvasElement",
+    "ImageData",
+    "Performance",
+    "PerformanceTiming",
+    "Request",
+    "RequestInit",
+    "RequestMode",
+    "Response",
+    "Window",
+    "XmlHttpRequest",
+] }
