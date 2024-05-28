@@ -7,9 +7,8 @@ use web_sys::ImageData;
 const WIDTH: usize = firefly_runtime::WIDTH;
 const HEIGHT: usize = firefly_runtime::HEIGHT;
 const SCALE: usize = 2;
-const PIXEL_SPACING: usize = 1;
-const CANVAS_WIDTH: usize = WIDTH * SCALE + (WIDTH - 1) * PIXEL_SPACING;
-const CANVAS_HEIGHT: usize = HEIGHT * SCALE + (HEIGHT - 1) * PIXEL_SPACING;
+const CANVAS_WIDTH: usize = WIDTH * SCALE;
+const CANVAS_HEIGHT: usize = HEIGHT * SCALE;
 
 pub(crate) fn make_canvas(document: &web_sys::Document) -> web_sys::CanvasRenderingContext2d {
     let canvas = document.get_element_by_id("canvas").unwrap();
@@ -69,7 +68,6 @@ impl DrawTarget for Display {
     where
         I: IntoIterator<Item = Pixel<Self::Color>>,
     {
-        let pitch = SCALE + PIXEL_SPACING;
         let size = Size::new(WIDTH as u32, HEIGHT as u32);
         let bounding_box = Rectangle::new(Point::new(0, 0), size);
         for Pixel(point, rgb) in pixels.into_iter() {
@@ -78,9 +76,9 @@ impl DrawTarget for Display {
                 let py = point.y as usize;
                 let px = point.x as usize;
 
-                let x_offset = px * 4 * pitch;
+                let x_offset = px * 4 * SCALE;
                 for y in 0..SCALE {
-                    let y_offset = py * 4 * CANVAS_WIDTH * pitch + y * 4 * CANVAS_WIDTH;
+                    let y_offset = py * 4 * CANVAS_WIDTH * SCALE + y * 4 * CANVAS_WIDTH;
                     for x in 0..SCALE {
                         let pixel_offset = y_offset + x_offset + x * 4;
                         self.raw[pixel_offset..pixel_offset + 4].copy_from_slice(rgb_slice);
