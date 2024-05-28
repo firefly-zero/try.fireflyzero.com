@@ -1,10 +1,14 @@
 mod display;
 
 use display::{make_canvas, Display};
+use embedded_graphics::pixelcolor::Rgb888;
 use firefly_device::*;
 use firefly_runtime::*;
+use std::cell::OnceCell;
 use std::str::FromStr;
 use wasm_bindgen::prelude::*;
+
+static mut RUNTIME: OnceCell<Runtime<Display, Rgb888>> = OnceCell::new();
 
 #[wasm_bindgen]
 extern {
@@ -31,7 +35,7 @@ pub fn run() {
     let context = make_canvas(&document);
     let mut display = Display::new(context);
     let device = DeviceImpl::new();
-    let mut config = RuntimeConfig {
+    let config = RuntimeConfig {
         id: Some(FullID::new(
             heapless::String::from_str("sys").unwrap(),
             heapless::String::from_str("input-test").unwrap(),
@@ -40,9 +44,14 @@ pub fn run() {
         display,
     };
     let mut runtime = unwrap(Runtime::new(config));
-    console_log("starting");
     unwrap(runtime.start());
-    console_log("updating");
-    unwrap(runtime.update());
-    console_log("finished");
+    unsafe {
+        RUNTIME.set(runtime);
+    };
+}
+
+#[wasm_bindgen]
+pub fn update_frame() {
+    let runtime = unsafe { RUNTIME.get_mut() }.unwrap();
+    runtime.update();
 }

@@ -7,9 +7,10 @@
   <body>
     <canvas id="canvas"></canvas>
     <script type="module">
-      import initSync from "./pkg/firefly_web.js";
+      import initSync, { update_frame } from "./pkg/firefly_web.js";
       async function run() {
         await initSync();
+        setInterval(update_frame, 1000 / 60);
       }
       run();
     </script>
