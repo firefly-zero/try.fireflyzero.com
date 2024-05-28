@@ -53,5 +53,5 @@ pub fn run() {
 #[wasm_bindgen]
 pub fn update_frame() {
     let runtime = unsafe { RUNTIME.get_mut() }.unwrap();
-    runtime.update();
+    unwrap(runtime.update());
 }
