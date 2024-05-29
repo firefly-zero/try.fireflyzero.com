@@ -32,8 +32,8 @@ pub fn run() {
     let window = web_sys::window().expect("no window");
     let document = window.document().expect("no document");
     let context = make_canvas(&document);
-    let mut display = Display::new(context);
-    let device = DeviceImpl::new();
+    let display = Display::new(context);
+    let device = DeviceImpl::new(std::path::PathBuf::new());
     let config = RuntimeConfig {
         id: None,
         device,
