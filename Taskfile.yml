@@ -4,7 +4,7 @@ version: "3"
 tasks:
   build:
     cmds:
-      - wasm-pack build --target web
+      - wasm-pack build --target web {{.CLI_ARGS}}
   run:
     cmds:
       - python3 -m http.server

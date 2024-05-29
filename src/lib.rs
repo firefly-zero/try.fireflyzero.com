@@ -5,7 +5,6 @@ use embedded_graphics::pixelcolor::Rgb888;
 use firefly_device::*;
 use firefly_runtime::*;
 use std::cell::OnceCell;
-use std::str::FromStr;
 use wasm_bindgen::prelude::*;
 
 static mut RUNTIME: OnceCell<Runtime<Display, Rgb888>> = OnceCell::new();
@@ -36,10 +35,7 @@ pub fn run() {
     let mut display = Display::new(context);
     let device = DeviceImpl::new();
     let config = RuntimeConfig {
-        id: Some(FullID::new(
-            heapless::String::from_str("sys").unwrap(),
-            heapless::String::from_str("input-test").unwrap(),
-        )),
+        id: None,
         device,
         display,
     };
