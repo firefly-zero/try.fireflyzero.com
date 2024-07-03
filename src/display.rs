@@ -29,7 +29,7 @@ pub(crate) fn make_canvas(document: &web_sys::Document) -> web_sys::CanvasRender
 
 pub(crate) struct Display {
     context: web_sys::CanvasRenderingContext2d,
-    raw:     Vec<u8>,
+    raw: Vec<u8>,
 }
 
 impl Display {
