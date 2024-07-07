@@ -38,6 +38,7 @@ pub fn run() {
         id: None,
         device,
         display,
+        net_handler: NetHandler::None,
     };
     let mut runtime = unwrap(Runtime::new(config));
     unwrap(runtime.start());
