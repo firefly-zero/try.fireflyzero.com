@@ -33,7 +33,7 @@ pub fn run() {
     let document = window.document().expect("no document");
     let context = make_canvas(&document);
     let display = Display::new(context);
-    let device = DeviceImpl::new(std::path::PathBuf::new());
+    let device = DeviceImpl::new(DeviceConfig::default());
     let config = RuntimeConfig {
         id: None,
         device,
