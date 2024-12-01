@@ -1,24 +1,27 @@
 mod display;
 
-use core::cell::OnceCell;
 use display::{make_canvas, Display};
 use embedded_graphics::pixelcolor::Rgb888;
 use firefly_hal::*;
 use firefly_runtime::*;
 use wasm_bindgen::prelude::*;
 
-static mut STATE: OnceCell<State> = OnceCell::new();
+static mut STATE: Option<State> = None;
 
 struct State {
     runtime: Runtime<Display, Rgb888>,
 }
 
 fn get_state() -> &'static mut State {
-    unsafe { STATE.get_mut() }.unwrap()
+    unsafe { STATE.as_mut().unwrap() }
+}
+
+fn take_state() -> State {
+    unsafe { STATE.take().unwrap() }
 }
 
 fn set_state(state: State) {
-    unsafe { STATE.set(state) }.ok().unwrap();
+    unsafe { STATE = Some(state) };
 }
 
 #[wasm_bindgen]
@@ -62,7 +65,7 @@ pub fn update_frame() {
     let state = get_state();
     let exit = unwrap(state.runtime.update());
     if exit {
-        let state = unsafe { STATE.take() }.unwrap();
+        let state = take_state();
         // Exit requested. Finalize runtime and start a new one.
         let config = state.runtime.into_config();
         let mut runtime = unwrap(Runtime::new(config));
