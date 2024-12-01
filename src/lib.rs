@@ -13,7 +13,8 @@ struct State {
 }
 
 fn get_state() -> &'static mut State {
-    unsafe { STATE.as_mut().unwrap() }
+    let state = unsafe { (&raw mut STATE).as_mut() }.unwrap();
+    state.as_mut().unwrap()
 }
 
 fn take_state() -> State {
