@@ -2,7 +2,7 @@ mod display;
 
 use display::{make_canvas, Display};
 use embedded_graphics::pixelcolor::Rgb888;
-use firefly_device::*;
+use firefly_hal::*;
 use firefly_runtime::*;
 use std::cell::Cell;
 use wasm_bindgen::prelude::*;
