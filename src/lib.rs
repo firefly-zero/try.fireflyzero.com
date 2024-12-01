@@ -1,13 +1,25 @@
 mod display;
 
+use core::cell::OnceCell;
 use display::{make_canvas, Display};
 use embedded_graphics::pixelcolor::Rgb888;
 use firefly_hal::*;
 use firefly_runtime::*;
-use std::cell::Cell;
 use wasm_bindgen::prelude::*;
 
-static mut RUNTIME: Cell<Option<Runtime<Display, Rgb888>>> = Cell::new(None);
+static mut STATE: OnceCell<State> = OnceCell::new();
+
+struct State {
+    runtime: Runtime<Display, Rgb888>,
+}
+
+fn get_state() -> &'static mut State {
+    unsafe { STATE.get_mut() }.unwrap()
+}
+
+fn set_state(state: State) {
+    unsafe { STATE.set(state) }.ok().unwrap();
+}
 
 #[wasm_bindgen]
 extern {
@@ -42,26 +54,19 @@ pub fn run() {
     };
     let mut runtime = unwrap(Runtime::new(config));
     unwrap(runtime.start());
-    unsafe {
-        RUNTIME.set(Some(runtime));
-    };
+    set_state(State { runtime });
 }
 
 #[wasm_bindgen]
 pub fn update_frame() {
-    let mut runtime = match unsafe { RUNTIME.replace(None) } {
-        Some(runtime) => runtime,
-        None => return,
-    };
-    let exit = unwrap(runtime.update());
+    let state = get_state();
+    let exit = unwrap(state.runtime.update());
     if exit {
+        let state = unsafe { STATE.take() }.unwrap();
         // Exit requested. Finalize runtime and start a new one.
-        let config = runtime.into_config();
+        let config = state.runtime.into_config();
         let mut runtime = unwrap(Runtime::new(config));
         unwrap(runtime.start());
-        unsafe { RUNTIME.set(Some(runtime)) };
-    } else {
-        // Put runtime back.
-        unsafe { RUNTIME.set(Some(runtime)) }
+        set_state(State { runtime });
     }
 }
