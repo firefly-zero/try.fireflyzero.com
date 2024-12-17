@@ -68,7 +68,7 @@ pub fn update_frame() {
     if exit {
         let state = take_state();
         // Exit requested. Finalize runtime and start a new one.
-        let config = state.runtime.into_config();
+        let config = unwrap(state.runtime.finalize());
         let mut runtime = unwrap(Runtime::new(config));
         unwrap(runtime.start());
         set_state(State { runtime });
