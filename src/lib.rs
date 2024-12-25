@@ -6,22 +6,22 @@ use firefly_hal::*;
 use firefly_runtime::*;
 use wasm_bindgen::prelude::*;
 
-static mut STATE: Option<State> = None;
+static mut STATE: Option<State<'static>> = None;
 
-struct State {
-    runtime: Runtime<Display, Rgb888>,
+struct State<'a> {
+    runtime: Runtime<'a, Display, Rgb888>,
 }
 
-fn get_state() -> &'static mut State {
+fn get_state() -> &'static mut State<'static> {
     let state = unsafe { (&raw mut STATE).as_mut() }.unwrap();
     state.as_mut().unwrap()
 }
 
-fn take_state() -> State {
+fn take_state() -> State<'static> {
     unsafe { STATE.take().unwrap() }
 }
 
-fn set_state(state: State) {
+fn set_state(state: State<'static>) {
     unsafe { STATE = Some(state) };
 }
 
