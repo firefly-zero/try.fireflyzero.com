@@ -1,6 +1,8 @@
+use core::convert::Infallible;
 use embedded_graphics::pixelcolor::{Rgb888, RgbColor};
 use embedded_graphics::prelude::*;
 use embedded_graphics::primitives::Rectangle;
+use firefly_runtime::{FrameBuffer, RenderFB};
 use wasm_bindgen::prelude::*;
 use web_sys::ImageData;
 
@@ -40,14 +42,21 @@ impl Display {
         }
     }
 
-    fn flush(&self) -> Result<(), ()> {
+    fn flush(&self) {
         let image_data = ImageData::new_with_u8_clamped_array(
             wasm_bindgen::Clamped(&self.raw), //
             CANVAS_WIDTH as u32,
         )
         .unwrap();
         self.context.put_image_data(&image_data, 0., 0.).unwrap();
-        Ok(())
+    }
+}
+
+impl RenderFB for Display {
+    type Error = Infallible;
+
+    fn render_fb(&mut self, frame: &mut FrameBuffer) -> Result<(), Self::Error> {
+        frame.draw(self)
     }
 }
 
@@ -62,7 +71,7 @@ impl OriginDimensions for Display {
 /// [embedded-graphics-web-simulator]: https://github.com/rahul-thakoor/embedded-graphics-web-simulator
 impl DrawTarget for Display {
     type Color = Rgb888;
-    type Error = ();
+    type Error = Infallible;
 
     fn draw_iter<I>(&mut self, pixels: I) -> Result<(), Self::Error>
     where
@@ -86,6 +95,7 @@ impl DrawTarget for Display {
                 }
             }
         }
-        self.flush()
+        self.flush();
+        Ok(())
     }
 }
