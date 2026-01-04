@@ -7,7 +7,6 @@ edition = "2021"
 crate-type = ["cdylib"]
 
 [dependencies]
-heapless = "0.8.0"
 # firefly-hal = "0.2.0"
 firefly-hal = { path = "../../firefly-hal" }
 firefly-runtime = { path = "../firefly-runtime" }
