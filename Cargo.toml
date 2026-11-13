@@ -27,3 +27,7 @@ web-sys = { version = "0.3.107", features = [
     "Window",
     "XmlHttpRequest",
 ] }
+
+[patch.crates-io]
+firefly-hal = { path = "../firefly-hal" }
+firefly-runtime = { path = "../firefly-runtime" }

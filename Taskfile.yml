@@ -2,8 +2,14 @@
 version: "3"
 
 tasks:
+  install-wasm-pack:
+    status:
+      - which wasm-pack
+    cmds:
+      - curl https://wasm-bindgen.github.io/wasm-pack/installer/init.sh -sSf | sh
   build:
     cmds:
+      - task: install-wasm-pack
       - wasm-pack build --target web {{.CLI_ARGS}}
   run:
     cmds:
