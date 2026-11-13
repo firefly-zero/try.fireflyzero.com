@@ -1,5 +1,5 @@
 mod display;
-
+use core::convert::Infallible;
 use display::{make_canvas, Display};
 use embedded_graphics::pixelcolor::Rgb888;
 use firefly_hal::*;
@@ -9,7 +9,7 @@ use wasm_bindgen::prelude::*;
 static mut STATE: Option<State<'static>> = None;
 
 struct State<'a> {
-    runtime: Runtime<'a, Display, Rgb888>,
+    runtime: Runtime<'a, Display, Rgb888, Infallible>,
 }
 
 fn get_state() -> &'static mut State<'static> {
@@ -17,6 +17,7 @@ fn get_state() -> &'static mut State<'static> {
     state.as_mut().unwrap()
 }
 
+#[expect(static_mut_refs)]
 fn take_state() -> State<'static> {
     unsafe { STATE.take().unwrap() }
 }
@@ -26,7 +27,7 @@ fn set_state(state: State<'static>) {
 }
 
 #[wasm_bindgen]
-extern {
+extern "C" {
     #[wasm_bindgen(js_namespace = console, js_name = log)]
     fn console_log(msg: &str);
     #[wasm_bindgen(js_namespace = console, js_name = error)]
@@ -51,7 +52,7 @@ pub fn run() {
     let display = Display::new(context);
     let device = DeviceImpl::new(DeviceConfig::default());
     let config = RuntimeConfig {
-        id: None,
+        next: NextApp::Launcher,
         device,
         display,
         net_handler: NetHandler::None,

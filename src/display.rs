@@ -2,7 +2,7 @@ use core::convert::Infallible;
 use embedded_graphics::pixelcolor::{Rgb888, RgbColor};
 use embedded_graphics::prelude::*;
 use embedded_graphics::primitives::Rectangle;
-use firefly_runtime::{FrameBuffer, RenderFB};
+use firefly_runtime::*;
 use wasm_bindgen::prelude::*;
 use web_sys::ImageData;
 
@@ -52,11 +52,19 @@ impl Display {
     }
 }
 
-impl RenderFB for Display {
+impl FireflyDisplay for Display {
     type Error = Infallible;
 
     fn render_fb(&mut self, frame: &mut FrameBuffer) -> Result<(), Self::Error> {
         frame.draw(self)
+    }
+
+    fn rotate(&mut self, _rotate: bool) {
+        // ...
+    }
+
+    fn set_brightness(&mut self, _brightness: u8) {
+        // ...
     }
 }
 
