@@ -7,7 +7,16 @@ tasks:
       - which wasm-pack
     cmds:
       - curl https://wasm-bindgen.github.io/wasm-pack/installer/init.sh -sSf | sh
+  make-vfs:
+    cmds:
+      - rm -rf .firefly
+      - mkdir .firefly
+      - ff import @sys
+      - ff import lux.gates
+      - ff import lux.snek
   build:
+    env:
+      VFS: "{{.PWD}}/.firefly"
     cmds:
       - task: install-wasm-pack
       - wasm-pack build --target web {{.CLI_ARGS}}
