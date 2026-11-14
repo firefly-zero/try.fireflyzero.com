@@ -8,9 +8,6 @@ use web_sys::ImageData;
 
 const WIDTH: usize = firefly_runtime::WIDTH;
 const HEIGHT: usize = firefly_runtime::HEIGHT;
-const SCALE: usize = 2;
-const CANVAS_WIDTH: usize = WIDTH * SCALE;
-const CANVAS_HEIGHT: usize = HEIGHT * SCALE;
 
 pub(crate) fn make_canvas(document: &web_sys::Document) -> web_sys::CanvasRenderingContext2d {
     let canvas = document.get_element_by_id("canvas").unwrap();
@@ -18,8 +15,8 @@ pub(crate) fn make_canvas(document: &web_sys::Document) -> web_sys::CanvasRender
         .dyn_into::<web_sys::HtmlCanvasElement>()
         .map_err(|_| ())
         .unwrap();
-    canvas.set_width(CANVAS_WIDTH as u32);
-    canvas.set_height(CANVAS_HEIGHT as u32);
+    canvas.set_width(WIDTH as u32);
+    canvas.set_height(HEIGHT as u32);
 
     canvas
         .get_context("2d")
@@ -38,14 +35,14 @@ impl Display {
     pub(crate) fn new(context: web_sys::CanvasRenderingContext2d) -> Self {
         Self {
             context,
-            raw: vec![0; CANVAS_WIDTH * CANVAS_HEIGHT * 4],
+            raw: vec![0; WIDTH * HEIGHT * 4],
         }
     }
 
     fn flush(&self) {
         let image_data = ImageData::new_with_u8_clamped_array(
             wasm_bindgen::Clamped(&self.raw), //
-            CANVAS_WIDTH as u32,
+            WIDTH as u32,
         )
         .unwrap();
         self.context.put_image_data(&image_data, 0., 0.).unwrap();
@@ -93,14 +90,10 @@ impl DrawTarget for Display {
                 let py = point.y as usize;
                 let px = point.x as usize;
 
-                let x_offset = px * 4 * SCALE;
-                for y in 0..SCALE {
-                    let y_offset = py * 4 * CANVAS_WIDTH * SCALE + y * 4 * CANVAS_WIDTH;
-                    for x in 0..SCALE {
-                        let pixel_offset = y_offset + x_offset + x * 4;
-                        self.raw[pixel_offset..pixel_offset + 4].copy_from_slice(rgb_slice);
-                    }
-                }
+                let x_offset = px * 4;
+                let y_offset = py * 4 * WIDTH;
+                let pixel_offset = y_offset + x_offset;
+                self.raw[pixel_offset..pixel_offset + 4].copy_from_slice(rgb_slice);
             }
         }
         self.flush();

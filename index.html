@@ -1,11 +1,66 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
   <head>
-    <title>Firefly emulator</title>
+    <title>Firefly Zero emulator</title>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.8/dist/brite/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-Ofi7E7ZOYTr4CxupdpiGUzzXde5ISlET4zbL25ujM4xQDsQmnLHb5H5d+Helx0qk"
+      crossorigin="anonymous"
+    />
+    <style>
+      #canvas {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: -moz-crisp-edges;
+        image-rendering: -o-crisp-edges;
+        image-rendering: pixelated;
+        -ms-interpolation-mode: nearest-neighbor;
+      }
+
+      @media only screen and (width > 960px) {
+        #canvas {
+          width: 960px;
+          height: 640px;
+        }
+      }
+
+      @media only screen and (720px < width <= 960px) {
+        #canvas {
+          width: 720px;
+          height: 480px;
+        }
+      }
+
+      @media only screen and (480px < width <= 720px) {
+        #canvas {
+          width: 480px;
+          height: 320px;
+        }
+      }
+
+      @media only screen and (width <= 480px) {
+        #canvas {
+          width: 240px;
+          height: 160px;
+        }
+      }
+    </style>
   </head>
   <body>
-    <canvas id="canvas"></canvas>
+    <div class="container-md">
+      <h1 class="text-center">Firefly Zero emulator</h1>
+      <p class="lead">
+        Welcome to the web demo of
+        <a href="https://fireflyzero.com/" target="_blank">Firefly Zero</a>! Firefly Zero
+        is a real in-development handheld game console with multiplayer, touchpad and
+        sound. This demo doesn't show any of that. What it does show, though, is some of
+        the cool games that we have. Give it a try!
+      </p>
+      <div class="text-center">
+        <canvas id="canvas"></canvas>
+      </div>
+    </div>
     <script type="module">
       import initSync, { update_frame } from "./pkg/firefly_web.js";
       async function run() {
