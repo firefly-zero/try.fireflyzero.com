@@ -57,13 +57,23 @@
         sound. This demo doesn't show any of that. What it does show, though, is some of
         the cool games that we have. Give it a try!
       </p>
-      <p class="lead">Controls:</p>
+      <h2>Controls</h2>
       <ul>
-        <li><b>Tab:</b> game menu</li>
-        <li><b>Z:</b> S (jump, crawl)</li>
-        <li><b>X:</b> E (attack, accept, ok, select, interact, next list item)</li>
-        <li><b>A:</b> W (cancel, back, exit, previous list item)</li>
-        <li><b>S:</b> N (alt attack, open inventory, open map, open in-game menu)</li>
+        <li><kbd>Arrows</kbd> control left, right, up, and down.</li>
+        <li><kbd>Tab</kbd> is <b>game menu</b>.</li>
+        <li><kbd>Z</kbd> is <b>S</b> (jump, crawl).</li>
+        <li>
+          <kbd>X</kbd> or <kbd>Enter</kbd> is <b>E</b> (attack, accept, ok, select,
+          interact, next list item).
+        </li>
+        <li>
+          <kbd>A</kbd> or <kbd>Backspace</kbd> is <b>W</b> (cancel, back, exit, previous
+          list item).
+        </li>
+        <li>
+          <kbd>S</kbd> is <b>N</b> (alt attack, open inventory, open map, open in-game
+          menu).
+        </li>
       </ul>
       <div class="text-center">
         <canvas id="canvas"></canvas>
@@ -103,7 +113,7 @@
         if (code === "KeyS" || code === "KeyN" || code === "KeyY") {
           mask |= 0b01000;
         }
-        if (event.code === "Tab" || event.code === "KeyM") {
+        if (event.code === "Tab" || event.code === "Escape" || event.code === "KeyM") {
           mask |= 0b10000;
         }
         return mask;
