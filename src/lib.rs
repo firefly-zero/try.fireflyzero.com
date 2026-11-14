@@ -75,3 +75,20 @@ pub fn update_frame() {
         set_state(State { runtime });
     }
 }
+
+#[wasm_bindgen]
+pub fn update_input(x: f64, y: f64, buttons: f64) {
+    let state = get_state();
+    let device = state.runtime.device_mut();
+    let mut pad = None;
+    if x != 0.0 || y != 0.0 {
+        pad = Some(Pad {
+            x: x as i16,
+            y: y as i16,
+        });
+    }
+    device.update_input(InputState {
+        pad,
+        buttons: buttons as u8,
+    });
+}

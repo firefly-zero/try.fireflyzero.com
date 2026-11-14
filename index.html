@@ -57,17 +57,127 @@
         sound. This demo doesn't show any of that. What it does show, though, is some of
         the cool games that we have. Give it a try!
       </p>
+      <p class="lead">Controls:</p>
+      <ul>
+        <li><b>Tab:</b> game menu</li>
+        <li><b>Z:</b> S (jump, crawl)</li>
+        <li><b>X:</b> E (attack, accept, ok, select, interact, next list item)</li>
+        <li><b>A:</b> W (cancel, back, exit, previous list item)</li>
+        <li><b>S:</b> N (alt attack, open inventory, open map, open in-game menu)</li>
+      </ul>
       <div class="text-center">
         <canvas id="canvas"></canvas>
       </div>
     </div>
+
     <script type="module">
-      import initSync, { update_frame } from "./pkg/firefly_web.js";
+      import initSync, { update_frame, update_input } from "./pkg/firefly_web.js";
+
       async function run() {
         await initSync();
         setInterval(update_frame, 1000 / 60);
       }
       run();
+
+      const body = document.getElementsByTagName("body");
+      let padX = 0;
+      let padY = 0;
+      let buttons = 0;
+
+      function getButtonsMask(code) {
+        let mask = 0;
+        if (code === "Space" || code === "KeyZ") {
+          mask |= 0b00001;
+        }
+        if (code === "Enter" || code === "KeyX" || code === "KeyE" || code === "KeyF") {
+          mask |= 0b00010;
+        }
+        if (
+          code === "Backspace" ||
+          code === "KeyA" ||
+          code === "KeyW" ||
+          code === "KeyB"
+        ) {
+          mask |= 0b00100;
+        }
+        if (code === "KeyS" || code === "KeyN" || code === "KeyY") {
+          mask |= 0b01000;
+        }
+        if (event.code === "Tab" || event.code === "KeyM") {
+          mask |= 0b10000;
+        }
+        return mask;
+      }
+
+      addEventListener("keydown", function (event) {
+        let handled = false;
+        const buttonsMask = getButtonsMask(event.code);
+        if (buttonsMask != 0) {
+          buttons |= buttonsMask;
+          handled = true;
+        }
+        if (event.code === "ArrowUp") {
+          padY = 1000;
+          handled = true;
+        }
+        if (event.code === "ArrowDown") {
+          padY = -1000;
+          handled = true;
+        }
+        if (event.code === "ArrowLeft") {
+          padX = -1000;
+          handled = true;
+        }
+        if (event.code === "ArrowRight") {
+          padX = 1000;
+          handled = true;
+        }
+        if (handled) {
+          update_input(padX, padY, buttons);
+          event.preventDefault();
+        }
+      });
+
+      function flipbits(v, digits) {
+        return ~v & (Math.pow(2, digits) - 1);
+      }
+
+      addEventListener("keyup", function (event) {
+        let handled = false;
+        const buttonsMask = getButtonsMask(event.code);
+        if (buttonsMask != 0) {
+          buttons &= flipbits(buttonsMask, 5);
+          handled = true;
+        }
+        if (event.code === "ArrowUp") {
+          if (padY == 1000) {
+            padY = 0;
+          }
+          handled = true;
+        }
+        if (event.code === "ArrowDown") {
+          if (padY == -1000) {
+            padY = 0;
+          }
+          handled = true;
+        }
+        if (event.code === "ArrowLeft") {
+          if (padX == -1000) {
+            padX = 0;
+          }
+          handled = true;
+        }
+        if (event.code === "ArrowRight") {
+          if (padX == 1000) {
+            padX = 0;
+          }
+          handled = true;
+        }
+        if (handled) {
+          update_input(padX, padY, buttons);
+          event.preventDefault();
+        }
+      });
     </script>
   </body>
 </html>
