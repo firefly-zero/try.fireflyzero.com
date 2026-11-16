@@ -12,8 +12,18 @@ tasks:
       - rm -rf .firefly
       - mkdir .firefly
       - ff import @sys
-      - ff import lux.gates
-      - ff import lux.snek
+      - >
+        ff import
+        lux.gates
+        lux.snek
+        lux.celeste
+        lux.blueberry
+        bitsy.novena
+        tranzystorekk.sweeper
+        peter.boo
+      - rm -rf .firefly/roms/sys/connector
+      - rm -rf .firefly/roms/sys/installer
+      - rm -rf .firefly/roms/sys/shots
   build:
     env:
       VFS: "{{.PWD}}/.firefly"
