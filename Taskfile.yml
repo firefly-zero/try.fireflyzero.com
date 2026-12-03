@@ -2,6 +2,11 @@
 version: "3"
 
 tasks:
+  install-ff:
+    status:
+      - which ff
+    cmds:
+      - bash -c "$(curl https://fireflyzero.com/install.sh)"
   install-wasm-pack:
     status:
       - which wasm-pack
@@ -18,6 +23,7 @@ tasks:
       - mv binaryen-*/bin/wasm-opt ~/.local/bin/
   make-vfs:
     cmds:
+      - task: install-ff
       - rm -rf .firefly
       - mkdir .firefly
       - ff import @sys
