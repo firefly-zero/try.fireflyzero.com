@@ -7,6 +7,15 @@ tasks:
       - which wasm-pack
     cmds:
       - curl https://wasm-bindgen.github.io/wasm-pack/installer/init.sh -sSf | sh
+  install-wasm-opt:
+    status:
+      - which wasm-opt
+    cmds:
+      - wget https://github.com/WebAssembly/binaryen/releases/download/version_133/binaryen-version_133-x86_64-linux.tar.gz
+      - defer: rm -f binaryen-*-linux.tar.gz
+      - tar -xvf binaryen-*-linux.tar.gz
+      - defer: rm -r binaryen-*/
+      - mv binaryen-*/bin/wasm-opt ~/.local/bin/
   make-vfs:
     cmds:
       - rm -rf .firefly
@@ -29,7 +38,9 @@ tasks:
       VFS: "{{.PWD}}/.firefly"
     cmds:
       - task: install-wasm-pack
+      - task: install-wasm-opt
       - wasm-pack build --target web {{.CLI_ARGS}}
+      - cp index.html ./pkg/
   run:
     cmds:
-      - python3 -m http.server
+      - python3 -m http.server -d pkg
